@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX ARENA — Premium Sports Gaming Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   APEX ARENA — Premium Sports Gaming Platform
+   ═══════════════════════════════════════════ */
+
+:root {
+  --bg-deep: #060d1a;
+  --bg-primary: #0a1628;
+  --bg-card: #0f1f3a;
+  --bg-glass: rgba(15, 31, 58, 0.55);
+  --bg-glass-hover: rgba(15, 31, 58, 0.75);
+  --accent-cyan: #00d4ff;
+  --accent-cyan-dim: rgba(0, 212, 255, 0.15);
+  --accent-gold: #ffc947;
+  --accent-green: #00e676;
+  --accent-red: #ff4d6a;
+  --accent-purple: #a855f7;
+  --text-primary: #ffffff;
+  --text-secondary: #8899b4;
+  --text-muted: #4a5d7a;
+  --border-glass: rgba(0, 212, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --gradient-hero: linear-gradient(135deg, #060d1a 0%, #0d1f3c 40%, #0a1628 100%);
+  --gradient-accent: linear-gradient(135deg, #00d4ff, #0088cc);
+  --gradient-gold: linear-gradient(135deg, #ffc947, #ff8c00);
+  --gradient-card: linear-gradient(160deg, rgba(15,31,58,0.8) 0%, rgba(10,22,40,0.9) 100%);
+  --shadow-lg: 0 25px 60px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 40px rgba(0, 212, 255, 0.15);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.3);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--accent-cyan); border-radius: 4px; }
+
+/* ═══ UTILITY ═══ */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.section-pad { padding: 100px 0; }
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--accent-cyan);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--accent-cyan);
+  display: inline-block;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 560px;
+  font-weight: 300;
+}
+
+/* ═══ GLASSMORPHISM ═══ */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+}
+.glass-strong {
+  background: rgba(15, 31, 58, 0.8);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(0, 212, 255, 0.18);
+  border-radius: var(--radius-md);
+}
+
+/* ═══ BUTTONS ═══ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary {
+  background: var(--gradient-accent);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 212, 255, 0.45);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid rgba(255,255,255,0.2);
+}
+.btn-outline:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+}
+.btn-gold {
+  background: var(--gradient-gold);
+  color: #1a1a2e;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(255, 201, 71, 0.3);
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 201, 71, 0.45);
+}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.15); }
+  50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.3); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes scoreTick {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); color: var(--accent-green); }
+  100% { transform: scale(1); }
+}
+@keyframes liveDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══ NAVIGATION ═══ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0 24px;
+  transition: all var(--transition-smooth);
+}
+.nav.scrolled {
+  background: rgba(6, 13, 26, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-accent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 3px;
+  color: var(--text-primary);
+}
+.nav-logo-text span { color: var(--accent-cyan); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color var(--transition-fast);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-cyan);
+  transition: width var(--transition-smooth);
+}
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--gradient-hero);
+  overflow: hidden;
+}
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 70%);
+}
+.hero-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+.hero-bg-orb--1 {
+  width: 600px; height: 600px;
+  background: rgba(0, 212, 255, 0.08);
+  top: -200px; right: -100px;
+  animation: float 8s ease-in-out infinite;
+}
+.hero-bg-orb--2 {
+  width: 400px; height: 400px;
+  background: rgba(168, 85, 247, 0.06);
+  bottom: -100px; left: -50px;
+  animation: float 10s ease-in-out infinite reverse;
+}
+.hero-bg-orb--3 {
+  width: 300px; height: 300px;
+  background: rgba(255, 201, 71, 0.05);
+  top: 40%; left: 30%;
+  animation: float 12s ease-in-out infinite;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-text { animation: fadeInLeft 1s ease both; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  background: var(--accent-cyan-dim);
+  border: 1px solid rgba(0,212,255,0.2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: liveDot 1.5s ease infinite;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+.hero-title .highlight {
+  background: var(--gradient-accent);
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-desc {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  max-width: 480px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-subtle);
+}
+.hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 1px;
+  color: var(--accent-cyan);
+}
+.hero-stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.hero-visual {
+  position: relative;
+  animation: fadeInRight 1s ease 0.3s both;
+}
+.hero-card-stack { position: relative; height: 460px; }
+.hero-float-card {
+  position: absolute;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  animation: float 6s ease-in-out infinite;
+}
+.hero-float-card--main {
+  top: 20px; left: 20px; right: 20px;
+  background: var(--gradient-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  padding: 32px;
+  z-index: 3;
+}
+.hfc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.hfc-league {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-cyan);
+}
+.hfc-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--accent-green);
+  font-weight: 600;
+}
+.hfc-live-dot {
+  width: 8px; height: 8px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: liveDot 1s ease infinite;
+}
+.hfc-teams { display: flex; align-items: center; justify-content: space-between; }
+.hfc-team { text-align: center; flex: 1; }
+.hfc-team-logo {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.hfc-team-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+.hfc-team-sub { font-size: 0.75rem; color: var(--text-muted); }
+.hfc-score-block { text-align: center; padding: 0 20px; }
+.hfc-score {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  letter-spacing: 4px;
+}
+.hfc-score-sep { color: var(--accent-cyan); margin: 0 4px; }
+.hfc-time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-green);
+  margin-top: 4px;
+}
+.hfc-odds {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+.hfc-odd-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.hfc-odd-btn:hover {
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+}
+.hfc-odd-label { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 4px; }
+.hfc-odd-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent-cyan);
+  font-size: 0.95rem;
+}
+
+.hero-float-card--mini {
+  bottom: 40px;
+  right: -10px;
+  z-index: 4;
+  padding: 16px 20px;
+  background: rgba(6, 13, 26, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: var(--radius-md);
+  animation-delay: -2s;
+}
+.mini-card-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mini-card-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+.mini-card-text-main { font-size: 0.85rem; font-weight: 600; }
+.mini-card-text-sub { font-size: 0.7rem; color: var(--text-muted); }
+
+.hero-float-card--mini2 {
+  bottom: 130px;
+  left: -20px;
+  z-index: 4;
+  padding: 14px 18px;
+  background: rgba(6, 13, 26, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,201,71,0.15);
+  border-radius: var(--radius-md);
+  animation-delay: -4s;
+}
+
+/* ═══ LIVE SCORES TICKER ═══ */
+.live-ticker {
+  background: rgba(10, 22, 40, 0.95);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 16px 0;
+  overflow: hidden;
+  position: relative;
+}
+.live-ticker-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(90deg, rgba(10,22,40,1) 60%, transparent);
+  display: flex;
+  align-items: center;
+  padding-left: 24px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-cyan);
+  gap: 8px;
+}
+.live-ticker-track {
+  display: flex;
+  gap: 32px;
+  animation: marqueeScroll 40s linear infinite;
+  width: max-content;
+}
+.live-ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 20px;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+.live-ticker-item:hover {
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+}
+.lt-teams { font-weight: 600; font-size: 0.85rem; }
+.lt-score {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent-cyan);
+  font-size: 0.9rem;
+}
+.lt-time { font-size: 0.75rem; color: var(--accent-green); }
+.lt-sport { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+
+/* ═══ SPORTS CARDS ═══ */
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+.sport-card {
+  position: relative;
+  padding: 28px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  overflow: hidden;
+  text-align: center;
+}
+.sport-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-accent);
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+}
+.sport-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,212,255,0.2);
+  box-shadow: var(--shadow-glow);
+}
+.sport-card:hover::before { opacity: 1; }
+.sport-card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.sport-card-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+.sport-card-events {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.sport-card-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 0.7rem;
+  color: var(--accent-green);
+  font-weight: 600;
+}
+.sport-card-live-dot {
+  width: 5px; height: 5px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: liveDot 1.2s ease infinite;
+}
+
+/* ═══ PROMOTIONS ═══ */
+.promos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.promo-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  border: 1px solid var(--border-subtle);
+}
+.promo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.promo-card-bg {
+  padding: 36px 28px;
+  position: relative;
+  z-index: 1;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.promo-card--cyan .promo-card-bg { background: linear-gradient(160deg, #0d2847 0%, #0a1628 60%, rgba(0,212,255,0.08) 100%); }
+.promo-card--gold .promo-card-bg { background: linear-gradient(160deg, #1a1a2e 0%, #0a1628 60%, rgba(255,201,71,0.08) 100%); }
+.promo-card--purple .promo-card-bg { background: linear-gradient(160deg, #1a103a 0%, #0a1628 60%, rgba(168,85,247,0.08) 100%); }
+.promo-badge {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.promo-card--cyan .promo-badge { background: var(--accent-cyan-dim); color: var(--accent-cyan); }
+.promo-card--gold .promo-badge { background: rgba(255,201,71,0.15); color: var(--accent-gold); }
+.promo-card--purple .promo-badge { background: rgba(168,85,247,0.15); color: var(--accent-purple); }
+.promo-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.promo-desc { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.5; }
+.promo-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+}
+.promo-card--cyan .promo-value { color: var(--accent-cyan); }
+.promo-card--gold .promo-value { color: var(--accent-gold); }
+.promo-card--purple .promo-value { color: var(--accent-purple); }
+.promo-card-icon {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 3rem;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+/* ═══ CATEGORIES ═══ */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.category-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.category-chip:hover {
+  background: var(--accent-cyan-dim);
+  border-color: rgba(0,212,255,0.2);
+  transform: translateX(4px);
+}
+.category-chip-icon { font-size: 1.4rem; }
+.category-chip-text { font-weight: 500; font-size: 0.88rem; }
+.category-chip-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ═══ DASHBOARD MOCKUP ═══ */
+.dashboard-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.dashboard-preview {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: var(--gradient-card);
+  border: 1px solid var(--border-glass);
+  padding: 24px;
+  overflow: hidden;
+}
+.dashboard-preview::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--gradient-accent);
+}
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.dash-user { display: flex; align-items: center; gap: 12px; }
+.dash-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.dash-username { font-weight: 600; font-size: 0.9rem; }
+.dash-tier {
+  font-size: 0.7rem;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.dash-balance-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.dash-balance {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--accent-green);
+  letter-spacing: 1px;
+}
+.dash-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.dash-stat-card {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+.dash-stat-val {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.dash-stat-lbl {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+.dash-activity { margin-top: 4px; }
+.dash-activity-title {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.dash-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+}
+.dash-activity-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dash-activity-amount {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.dash-info { padding-left: 20px; }
+.dash-features { list-style: none; margin-top: 32px; }
+.dash-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.dash-features li .feat-icon {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--accent-cyan-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+/* ═══ FAQ ═══ */
+.faq-list { max-width: 780px; margin: 0 auto; }
+.faq-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+.faq-item.open { border-color: rgba(0,212,255,0.2); }
+.faq-question {
+  width: 100%;
+  padding: 20px 24px;
+  background: rgba(255,255,255,0.02);
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background var(--transition-fast);
+}
+.faq-question:hover { background: rgba(255,255,255,0.04); }
+.faq-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--accent-cyan-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-cyan);
+  font-size: 1rem;
+  transition: transform var(--transition-smooth);
+  flex-shrink: 0;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+.faq-item.open .faq-answer { max-height: 300px; }
+.faq-answer-inner {
+  padding: 0 24px 20px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* ═══ CONTACT ═══ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.form-input, .form-textarea {
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color var(--transition-fast);
+  outline: none;
+}
+.form-input:focus, .form-textarea:focus { border-color: var(--accent-cyan); }
+.form-textarea { resize: vertical; min-height: 120px; }
+.contact-info-cards { display: flex; flex-direction: column; gap: 16px; }
+.contact-info-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: all var(--transition-fast);
+}
+.contact-info-card:hover {
+  border-color: rgba(0,212,255,0.2);
+  background: var(--accent-cyan-dim);
+}
+.contact-info-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--accent-cyan-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.contact-info-title { font-weight: 600; font-size: 0.92rem; margin-bottom: 4px; }
+.contact-info-text { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ═══ FOOTER ═══ */
+.footer {
+  background: var(--bg-deep);
+  border-top: 1px solid var(--border-subtle);
+  padding: 60px 0 30px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.footer-brand-desc {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-top: 16px;
+  max-width: 300px;
+}
+.footer-socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.footer-social-link {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+.footer-social-link:hover {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+}
+.footer-col-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+.footer-col-links { list-style: none; }
+.footer-col-links li { margin-bottom: 10px; }
+.footer-col-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color var(--transition-fast);
+}
+.footer-col-links a:hover { color: var(--accent-cyan); }
+.footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-copy { font-size: 0.78rem; color: var(--text-muted); }
+.footer-legal { display: flex; gap: 24px; }
+.footer-legal a {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+.footer-legal a:hover { color: var(--accent-cyan); }
+
+/* ═══ MOBILE ═══ */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { display: none; }
+  .promos-grid { grid-template-columns: 1fr; }
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-wrap { grid-template-columns: 1fr; }
+  .dashboard-info { order: -1; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-mobile-toggle { display: block; }
+  .nav-actions .btn-outline { display: none; }
+  .hero { min-height: auto; padding: 120px 0 60px; }
+  .hero-stats { flex-wrap: wrap; gap: 24px; }
+  .section-pad { padding: 60px 0; }
+  .sports-grid { grid-template-columns: repeat(2, 1fr); }
+  .categories-grid { grid-template-columns: 1fr; }
+  .dash-cards { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-legal { justify-content: center; }
+}
+@media (max-width: 480px) {
+  .sports-grid { grid-template-columns: 1fr; }
+  .hero-buttons { flex-direction: column; }
+  .hero-buttons .btn { width: 100%; justify-content: center; }
+}
+
+/* ═══ MOBILE MENU ═══ */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(6, 13, 26, 0.97);
+  backdrop-filter: blur(24px);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-smooth);
+}
+.mobile-menu.open { opacity: 1; pointer-events: auto; }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 3px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+.mobile-menu a:hover { color: var(--accent-cyan); }
+.mobile-menu-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<!-- NAVIGATION -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <div class="nav-logo-text">APEX <span>ARENA</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#sports">Sports</a></li>
+      <li><a href="#live">Live</a></li>
+      <li><a href="#promotions">Promotions</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-outline">Log In</a>
+      <a href="#" class="btn btn-primary">Register</a>
+      <button class="nav-mobile-toggle" id="mobileMenuBtn">&#9776;</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
+  <a href="#sports" onclick="closeMobileMenu()">Sports</a>
+  <a href="#live" onclick="closeMobileMenu()">Live</a>
+  <a href="#promotions" onclick="closeMobileMenu()">Promotions</a>
+  <a href="#dashboard" onclick="closeMobileMenu()">Dashboard</a>
+  <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="#" class="btn btn-primary" style="margin-top:16px">Register</a>
+</div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-orb hero-bg-orb--1"></div>
+  <div class="hero-bg-orb hero-bg-orb--2"></div>
+  <div class="hero-bg-orb hero-bg-orb--3"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> Live Platform — 2,400+ Events Now</div>
+      <h1 class="hero-title">
+        WHERE <span class="highlight">CHAMPIONS</span><br>
+        PLAY &amp; WIN
+      </h1>
+      <p class="hero-desc">
+        Experience the next generation of sports entertainment. Real-time odds, instant payouts,
+        and a premium gaming experience trusted by millions worldwide.
+      </p>
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Start Playing
+        </a>
+        <a href="#" class="btn btn-outline">Explore Markets</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value" data-count="2.4">0</div>
+          <div class="hero-stat-label">Million Users</div>
+        </div>
+        <div>
+          <div class="hero-stat-value" data-count="150">0</div>
+          <div class="hero-stat-label">Sports Markets</div>
+        </div>
+        <div>
+          <div class="hero-stat-value" data-count="99.9">0</div>
+          <div class="hero-stat-label">% Uptime</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hero-float-card hero-float-card--main">
+          <div class="hfc-header">
+            <span class="hfc-league">Premier League — Matchday 28</span>
+            <span class="hfc-live"><span class="hfc-live-dot"></span> LIVE</span>
+          </div>
+          <div class="hfc-teams">
+            <div class="hfc-team">
+              <div class="hfc-team-logo" style="background:linear-gradient(135deg,#dc3545,#8b0000);color:#fff;">M</div>
+              <div class="hfc-team-name">Manchester City</div>
+              <div class="hfc-team-sub">Home</div>
+            </div>
+            <div class="hfc-score-block">
+              <div class="hfc-score"><span id="homeScore">2</span><span class="hfc-score-sep">:</span><span id="awayScore">1</span></div>
+              <div class="hfc-time" id="matchTime">67:32</div>
+            </div>
+            <div class="hfc-team">
+              <div class="hfc-team-logo" style="background:linear-gradient(135deg,#1e5faa,#0a2e5c);color:#fff;">A</div>
+              <div class="hfc-team-name">Arsenal FC</div>
+              <div class="hfc-team-sub">Away</div>
+            </div>
+          </div>
+          <div class="hfc-odds">
+            <div class="hfc-odd-btn"><div class="hfc-odd-label">Home</div><div class="hfc-odd-value">1.85</div></div>
+            <div class="hfc-odd-btn"><div class="hfc-odd-label">Draw</div><div class="hfc-odd-value">3.40</div></div>
+            <div class="hfc-odd-btn"><div class="hfc-odd-label">Away</div><div class="hfc-odd-value">4.20</div></div>
+          </div>
+        </div>
+        <div class="hero-float-card hero-float-card--mini">
+          <div class="mini-card-row">
+            <div class="mini-card-icon" style="background:var(--accent-cyan-dim);color:var(--accent-cyan);">$</div>
+            <div>
+              <div class="mini-card-text-main">Instant Payout</div>
+              <div class="mini-card-text-sub">Avg. withdrawal &lt; 2 min</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-float-card hero-float-card--mini2">
+          <div class="mini-card-row">
+            <div class="mini-card-icon" style="background:rgba(255,201,71,0.15);color:var(--accent-gold);">&#9733;</div>
+            <div>
+              <div class="mini-card-text-main" style="color:var(--accent-gold);">VIP Bonus Active</div>
+              <div class="mini-card-text-sub">150% deposit match</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- LIVE SCORES TICKER -->
+<section class="live-ticker" id="live">
+  <div class="live-ticker-label">
+    <span style="width:8px;height:8px;background:var(--accent-red);border-radius:50%;animation:liveDot 1s ease infinite;display:inline-block;"></span>
+    LIVE
+  </div>
+  <div class="live-ticker-track" id="tickerTrack">
+    <!-- Filled by JS -->
+  </div>
+</section>
+<!-- SPORTS CARDS -->
+<section class="section-pad" id="sports">
+  <div class="container">
+    <div class="animate-on-scroll">
+      <div class="section-label">Featured Sports</div>
+      <div class="section-title">CHOOSE YOUR GAME</div>
+      <p class="section-subtitle">Explore hundreds of leagues and thousands of markets across the world's most popular sports.</p>
+    </div>
+    <div class="sports-grid animate-on-scroll" style="margin-top:40px;">
+      <div class="sport-card">
+        <span class="sport-card-icon">&#9917;</span>
+        <div class="sport-card-name">Football</div>
+        <div class="sport-card-events">1,240 events</div>
+        <div class="sport-card-live"><span class="sport-card-live-dot"></span> 84 live</div>
+      </div>
+      <div class="sport-card">
+        <span class="sport-card-icon">&#127936;</span>
+        <div class="sport-card-name">Basketball</div>
+        <div class="sport-card-events">580 events</div>
+        <div class="sport-card-live"><span class="sport-card-live-dot"></span> 42 live</div>
+      </div>
+      <div class="sport-card">
+        <span class="sport-card-icon">&#127951;</span>
+        <div class="sport-card-name">Tennis</div>
+        <div class="sport-card-events">320 events</div>
+        <div class="sport-card-live"><span class="sport-card-live-dot"></span> 28 live</div>
+      </div>
+      <div class="sport-card">
+        <span class="sport-card-icon">&#127992;</span>
+        <div class="sport-card-name">Cricket</div>
+        <div class="sport-card-events">210 events</div>
+        <div class="sport-card-live"><span class="sport-card-live-dot"></span> 15 live</div>
+      </div>
+      <div class="sport-card">
+        <span class="sport-card-icon">&#127944;</span>
+        <div class="sport-card-name">Ice Hockey</div>
+        <div class="sport-card-events">440 events</div>
+        <div class="sport-card-live"><span class="sport-card-live-dot"></span> 36 live</div>
+      </div>
+      <div class="sport-card">
+        <span class="sport-card-icon">&#127934;</span>
+        <div class="sport-card-name">Baseball</div>
+        <div class="sport-card-events">180 events</div>
+        <div class="sport-card-live"><span class="sport-card-live-dot"></span> 12 live</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- PROMOTIONS -->
+<section class="section-pad" id="promotions" style="background:linear-gradient(180deg,var(--bg-deep) 0%,rgba(15,31,58,0.3) 50%,var(--bg-deep) 100%);">
+  <div class="container">
+    <div class="animate-on-scroll" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;"><span></span>Hot Offers</div>
+      <div class="section-title">EXCLUSIVE PROMOTIONS</div>
+      <p class="section-subtitle" style="margin:0 auto;">Boost your game with premium bonuses, enhanced odds, and VIP rewards crafted for winners.</p>
+    </div>
+    <div class="promos-grid animate-on-scroll" style="margin-top:48px;">
+      <div class="promo-card promo-card--cyan">
+        <div class="promo-card-bg">
+          <span class="promo-card-icon">&#127942;</span>
+          <span class="promo-badge">New Players</span>
+          <div class="promo-title">Welcome Bonus</div>
+          <div class="promo-desc">Get a massive head start on your first deposit. Play with confidence from day one.</div>
+          <div class="promo-value">UP TO $500</div>
+        </div>
+      </div>
+      <div class="promo-card promo-card--gold">
+        <div class="promo-card-bg">
+          <span class="promo-card-icon">&#9889;</span>
+          <span class="promo-badge">Daily</span>
+          <div class="promo-title">Odds Boost</div>
+          <div class="promo-desc">Selected markets get enhanced odds every day. Maximize your returns on top events.</div>
+          <div class="promo-value">+40% BOOST</div>
+        </div>
+      </div>
+      <div class="promo-card promo-card--purple">
+        <div class="promo-card-bg">
+          <span class="promo-card-icon">&#128142;</span>
+          <span class="promo-badge">VIP</span>
+          <div class="promo-title">Cashback Club</div>
+          <div class="promo-desc">Weekly cashback on net losses. Higher tiers earn bigger returns automatically.</div>
+          <div class="promo-value">15% CASHBACK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CATEGORIES -->
+<section class="section-pad" id="categories">
+  <div class="container">
+    <div class="animate-on-scroll">
+      <div class="section-label">Browse</div>
+      <div class="section-title">MARKET CATEGORIES</div>
+      <p class="section-subtitle">From major leagues to niche events, find exactly what you're looking for.</p>
+    </div>
+    <div class="categories-grid animate-on-scroll" style="margin-top:40px;">
+      <div class="category-chip"><span class="category-chip-icon">&#127941;</span><span class="category-chip-text">Premier League</span><span class="category-chip-count">340</span></div>
+      <div class="category-chip"><span class="category-chip-icon">&#127941;</span><span class="category-chip-text">La Liga</span><span class="category-chip-count">210</span></div>
+      <div class="category-chip"><span class="category-chip-icon">&#127941;</span><span class="category-chip-text">NBA</span><span class="category-chip-count">180</span></div>
+      <div class="category-chip"><span class="category-chip-icon">&#127941;</span><span class="category-chip-text">Champions League</span><span class="category-chip-count">96</span></div>
+      <div class="category-chip"><span class="category-chip-icon">&#127941;</span><span class="category-chip-text">NFL</span><span class="category-chip-count">220</span></div>
+      <div class="category-chip"><span class="category-chip-icon">&#127941;</span><span class="category-chip-text">ATP Tour</span><span class="category-chip-count">140</span></div>
+      <div class="category-chip"><span class="category-chip-icon">&#127941;</span><span class="category-chip-text">Serie A</span><span class="category-chip-count">190</span></div>
+      <div class="category-chip"><span class="category-chip-icon">&#127941;</span><span class="category-chip-text">Bundesliga</span><span class="category-chip-count">160</span></div>
+    </div>
+  </div>
+</section>
+<!-- USER DASHBOARD MOCKUP -->
+<section class="section-pad" id="dashboard" style="background:linear-gradient(180deg,var(--bg-deep) 0%,rgba(15,31,58,0.2) 50%,var(--bg-deep) 100%);">
+  <div class="container">
+    <div class="animate-on-scroll" style="text-align:center;margin-bottom:48px;">
+      <div class="section-label" style="justify-content:center;">Your Hub</div>
+      <div class="section-title">PLAYER DASHBOARD</div>
+      <p class="section-subtitle" style="margin:0 auto;">Complete control over your account, bets, and rewards — all in one sleek interface.</p>
+    </div>
+    <div class="dashboard-wrap animate-on-scroll">
+      <div class="dashboard-preview">
+        <div class="dash-header">
+          <div class="dash-user">
+            <div class="dash-avatar">AK</div>
+            <div>
+              <div class="dash-username">Alex Kingston</div>
+              <div class="dash-tier">Gold Member</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="dash-balance-label">Balance</div>
+            <div class="dash-balance">$12,480.50</div>
+          </div>
+        </div>
+        <div class="dash-cards">
+          <div class="dash-stat-card">
+            <div class="dash-stat-val" style="color:var(--accent-green);">847</div>
+            <div class="dash-stat-lbl">Total Bets</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-val" style="color:var(--accent-cyan);">68%</div>
+            <div class="dash-stat-lbl">Win Rate</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-val" style="color:var(--accent-gold);">$8,240</div>
+            <div class="dash-stat-lbl">Net Profit</div>
+          </div>
+        </div>
+        <div class="dash-activity">
+          <div class="dash-activity-title">Recent Activity</div>
+          <div class="dash-activity-item">
+            <span class="dash-activity-dot" style="background:var(--accent-green);"></span>
+            <span>Man City vs Arsenal — Over 2.5 Goals</span>
+            <span class="dash-activity-amount" style="color:var(--accent-green);">+$125</span>
+          </div>
+          <div class="dash-activity-item">
+            <span class="dash-activity-dot" style="background:var(--accent-red);"></span>
+            <span>Lakers vs Celtics — Spread -3.5</span>
+            <span class="dash-activity-amount" style="color:var(--accent-red);">-$50</span>
+          </div>
+          <div class="dash-activity-item">
+            <span class="dash-activity-dot" style="background:var(--accent-green);"></span>
+            <span>Djokovic vs Alcaraz — Match Winner</span>
+            <span class="dash-activity-amount" style="color:var(--accent-green);">+$280</span>
+          </div>
+          <div class="dash-activity-item">
+            <span class="dash-activity-dot" style="background:var(--accent-green);"></span>
+            <span>Parlay: 4-Fold Football Acca</span>
+            <span class="dash-activity-amount" style="color:var(--accent-green);">+$450</span>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-info">
+        <div class="section-label">Full Control</div>
+        <div class="section-title" style="font-size:clamp(1.5rem,3vw,2.5rem);">BUILT FOR<br>POWER USERS</div>
+        <p class="section-subtitle">Every tool you need to track, analyze, and optimize your gaming strategy.</p>
+        <ul class="dash-features">
+          <li><span class="feat-icon">&#128200;</span>Real-time analytics and bet history tracking with advanced filtering</li>
+          <li><span class="feat-icon">&#128176;</span>Instant deposits and withdrawals with multiple payment options</li>
+          <li><span class="feat-icon">&#128276;</span>Custom alerts for odds movements, match starts, and bonus drops</li>
+          <li><span class="feat-icon">&#127919;</span>Personalized recommendations based on your gaming preferences</li>
+          <li><span class="feat-icon">&#128274;</span>Bank-grade security with 2FA and biometric login support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- FAQ -->
+<section class="section-pad" id="faq">
+  <div class="container">
+    <div class="animate-on-scroll" style="text-align:center;margin-bottom:48px;">
+      <div class="section-label" style="justify-content:center;">Support</div>
+      <div class="section-title">FREQUENTLY ASKED</div>
+      <p class="section-subtitle" style="margin:0 auto;">Everything you need to know to get started and make the most of your experience.</p>
+    </div>
+    <div class="faq-list animate-on-scroll">
+      <div class="faq-item">
+        <button class="faq-question">How do I create an account? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Click the "Register" button in the top navigation, fill in your details including email and password, verify your email, and you're ready to play. The entire process takes under a minute.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What payment methods are accepted? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">We support all major credit and debit cards (Visa, Mastercard), e-wallets (Skrill, Neteller, PayPal), bank transfers, and select cryptocurrencies including Bitcoin and Ethereum. All transactions are encrypted end-to-end.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How fast are withdrawals processed? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">E-wallet withdrawals are typically processed within minutes. Card withdrawals take 1-3 business days. Bank transfers may take 3-5 business days depending on your bank. VIP members enjoy priority processing on all methods.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Is the platform available on mobile? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. Our platform is fully responsive and optimized for mobile browsers on iOS and Android. We also offer dedicated apps for both platforms with push notifications for live events, odds changes, and personalized offers.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What responsible gaming tools are available? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">We provide deposit limits, loss limits, session timers, self-exclusion options, and reality checks. Our support team is trained to assist with responsible gaming concerns. We are committed to maintaining a safe and enjoyable environment.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How does the VIP program work? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Our multi-tier VIP program rewards consistent players with escalating benefits: enhanced cashback, exclusive bonuses, faster withdrawals, dedicated account managers, and invitations to special events. You advance tiers based on your activity level.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section class="section-pad" id="contact" style="background:linear-gradient(180deg,var(--bg-deep) 0%,rgba(15,31,58,0.15) 50%,var(--bg-deep) 100%);">
+  <div class="container">
+    <div class="animate-on-scroll" style="text-align:center;margin-bottom:48px;">
+      <div class="section-label" style="justify-content:center;">Get In Touch</div>
+      <div class="section-title">CONTACT US</div>
+      <p class="section-subtitle" style="margin:0 auto;">Have questions or feedback? Our support team is here around the clock.</p>
+    </div>
+    <div class="contact-grid animate-on-scroll">
+      <form class="contact-form" onsubmit="handleContactSubmit(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="john@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" placeholder="How can we help?">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us more..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message
+        </button>
+      </form>
+      <div class="contact-info-cards">
+        <div class="contact-info-card">
+          <div class="contact-info-icon">&#128172;</div>
+          <div>
+            <div class="contact-info-title">Live Chat</div>
+            <div class="contact-info-text">Available 24/7. Average response time under 30 seconds. Click the chat icon to connect instantly.</div>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">&#128231;</div>
+          <div>
+            <div class="contact-info-title">Email Support</div>
+            <div class="contact-info-text"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bbc8cecbcbd4c9cffbdacbdec3dac9ded5da95dec3dad6cbd7de">[email&#160;protected]</a><br>Typical response within 2 hours during business hours.</div>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">&#128222;</div>
+          <div>
+            <div class="contact-info-title">Phone Support</div>
+            <div class="contact-info-text">+1 (800) 555-0199<br>Mon-Fri, 8:00 AM - 8:00 PM EST</div>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">&#128205;</div>
+          <div>
+            <div class="contact-info-title">Headquarters</div>
+            <div class="contact-info-text">Apex Arena International<br>Registered in compliance with local gaming regulations.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="nav-logo" style="margin-bottom:4px;">
+          <div class="nav-logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="nav-logo-text">APEX <span>ARENA</span></div>
+        </a>
+        <p class="footer-brand-desc">The next generation sports gaming platform. Premium experience, real-time odds, and instant payouts trusted worldwide.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link" aria-label="Twitter">&#120143;</a>
+          <a href="#" class="footer-social-link" aria-label="Instagram">&#9737;</a>
+          <a href="#" class="footer-social-link" aria-label="YouTube">&#9654;</a>
+          <a href="#" class="footer-social-link" aria-label="Telegram">&#9993;</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Sports</div>
+        <ul class="footer-col-links">
+          <li><a href="#">Football</a></li>
+          <li><a href="#">Basketball</a></li>
+          <li><a href="#">Tennis</a></li>
+          <li><a href="#">Cricket</a></li>
+          <li><a href="#">Ice Hockey</a></li>
+          <li><a href="#">eSports</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <ul class="footer-col-links">
+          <li><a href="#">Live Betting</a></li>
+          <li><a href="#">Promotions</a></li>
+          <li><a href="#">VIP Program</a></li>
+          <li><a href="#">Mobile App</a></li>
+          <li><a href="#">Affiliates</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-col-links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Responsible Gaming</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">System Status</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2025 Apex Arena. All rights reserved. This is a demo website for design purposes only.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ═══ JS: Nav Scroll ═══ */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ═══ JS: Mobile Menu ═══ */
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileMenuClose = document.getElementById('mobileMenuClose');
+mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+mobileMenuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+
+/* ═══ JS: Scroll Animations ═══ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+/* ═══ JS: Live Score Simulation ═══ */
+let homeScore = 2, awayScore = 1;
+let matchMinute = 67, matchSecond = 32;
+setInterval(() => {
+  matchSecond++;
+  if (matchSecond >= 60) { matchSecond = 0; matchMinute++; }
+  if (matchMinute > 90) { matchMinute = 90; matchSecond = 0; }
+  document.getElementById('matchTime').textContent =
+    String(matchMinute).padStart(2, '0') + ':' + String(matchSecond).padStart(2, '0');
+}, 1000);
+
+// Occasional score tick animation
+setInterval(() => {
+  if (Math.random() > 0.7) {
+    const target = Math.random() > 0.5 ? 'homeScore' : 'awayScore';
+    const el = document.getElementById(target);
+    const val = parseInt(el.textContent) + 1;
+    el.textContent = val;
+    el.style.animation = 'scoreTick 0.6s ease';
+    setTimeout(() => el.style.animation = '', 600);
+  }
+}, 15000);
+
+/* ═══ JS: Ticker Data ═══ */
+const tickerData = [
+  { teams: 'Liverpool vs Chelsea', score: '1 - 0', time: "72'", sport: 'Football' },
+  { teams: 'Lakers vs Bucks', score: '98 - 102', time: 'Q4 3:21', sport: 'NBA' },
+  { teams: 'Djokovic vs Sinner', score: '6-4 3-2', time: 'Set 2', sport: 'Tennis' },
+  { teams: 'Real Madrid vs Barcelona', score: '2 - 2', time: "88'", sport: 'La Liga' },
+  { teams: 'Celtics vs Warriors', score: '112 - 108', time: 'Final', sport: 'NBA' },
+  { teams: 'Man United vs Tottenham', score: '0 - 1', time: "55'", sport: 'Football' },
+  { teams: 'Alcaraz vs Medvedev', score: '4-6 6-3 2-1', time: 'Set 3', sport: 'ATP' },
+  { teams: 'Bayern vs Dortmund', score: '3 - 1', time: "78'", sport: 'Bundesliga' },
+];
+const tickerTrack = document.getElementById('tickerTrack');
+// Duplicate for seamless scroll
+[...tickerData, ...tickerData].forEach(m => {
+  const isLive = m.time !== 'Final';
+  const item = document.createElement('div');
+  item.className = 'live-ticker-item';
+  item.innerHTML = `
+    <span class="lt-sport">${m.sport}</span>
+    <span class="lt-teams">${m.teams}</span>
+    <span class="lt-score">${m.score}</span>
+    <span class="lt-time" style="${isLive ? 'color:var(--accent-green)' : 'color:var(--text-muted)'}">${isLive ? '● ' : ''}${m.time}</span>
+  `;
+  tickerTrack.appendChild(item);
+});
+
+/* ═══ JS: FAQ Accordion ═══ */
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    // Toggle current
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* ═══ JS: Hero Counter Animation ═══ */
+function animateCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseFloat(el.dataset.count);
+    const isDecimal = target % 1 !== 0;
+    let current = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(interval); }
+      el.textContent = isDecimal ? current.toFixed(1) : Math.floor(current);
+      if (target === 2.4) el.textContent = current.toFixed(1) + 'M+';
+      else if (target === 150) el.textContent = Math.floor(current) + '+';
+      else if (target === 99.9) el.textContent = current.toFixed(1) + '%';
+    }, 16);
+  });
+}
+setTimeout(animateCounters, 600);
+
+/* ═══ JS: Contact Form ═══ */
+function handleContactSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  const origHTML = btn.innerHTML;
+  btn.innerHTML = '&#10003; Message Sent!';
+  btn.style.background = 'var(--accent-green)';
+  btn.style.boxShadow = '0 4px 20px rgba(0,230,118,0.3)';
+  setTimeout(() => {
+    btn.innerHTML = origHTML;
+    btn.style.background = '';
+    btn.style.boxShadow = '';
+    e.target.reset();
+  }, 2500);
+}
+
+/* ═══ JS: Odds hover ripple ═══ */
+document.querySelectorAll('.hfc-odd-btn, .sport-card, .category-chip').forEach(el => {
+  el.addEventListener('mouseenter', function() {
+    this.style.transition = 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)';
+  });
+});
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
